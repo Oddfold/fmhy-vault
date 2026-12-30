@@ -1,5 +1,6 @@
 """Run with Python Playwright and Chromium installed: python tests/smoke.py"""
 import json
+import os
 import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,7 +15,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 legacy = {"https://example.org": {"url": "https://example.org", "title": "Legacy"}}
 errors = []
 with sync_playwright() as engine:
-    browser = engine.chromium.launch(executable_path=shutil.which("chromium"))
+    browser = engine.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or shutil.which("chromium"))
     page = browser.new_page(viewport={"width": 360, "height": 800})
     page.set_default_timeout(4000)
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -58,7 +59,7 @@ with sync_playwright() as engine:
     click("go:Backup & restore")
     with page.expect_download() as download:
         click("export")
-    saved = json.loads(download.value.path().read_text())
+    saved = json.loads(download.value.path().read_text(encoding="utf-8"))
     assert saved["items"][0]["groups"] == ["Media"]
     assert saved["items"][0]["pinned"]
     page.evaluate("library.items=[];library.groups=[];persist()")
@@ -134,6 +135,8 @@ with sync_playwright() as engine:
     click("go:Settings")
     click("go:About FMHY Vault")
     assert page.locator(".about").is_visible()
+    assert "by Oddfold" in page.locator(".about").inner_text()
+    assert page.get_by_text("Vault on GitHub", exact=True).locator("..").get_attribute("href") == "https://github.com/Oddfold/fmhy-vault"
     assert page.locator(".stats").inner_text().startswith("3")
     click("go:Settings")
     click("go:Base64 utility")

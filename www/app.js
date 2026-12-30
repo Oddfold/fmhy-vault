@@ -301,7 +301,7 @@ function settingsPage(page) {
       );
     case "About FMHY Vault":
       return `<div class="about panel">
-        <div class="identity">${icon("zap")}<div><b>FMHY Vault 2.0.0</b><small>Unofficial Android companion</small></div></div>
+        <div class="identity">${icon("zap")}<div><b>FMHY Vault 2.0.0</b><small>Unofficial Android companion by Oddfold</small></div></div>
         <p>Browse Free Media Heck Yeah (FMHY), a community directory of online resources. Vault is an independent app and is not affiliated with FMHY.</p>
         <div class="stats"><div>${resources.length.toLocaleString()}<small>Resources</small></div><div>${Object.keys(categories).length}<small>Categories</small></div><div>${library.items.length}<small>Saved</small></div></div>
       </div>
@@ -311,7 +311,7 @@ function settingsPage(page) {
       ${heading("Project & credits")}
       ${[
         ["FMHY directory", "https://fmhy.net", "globe"],
-        ["Vault on GitHub", "https://github.com/jarell444/fmhy-vault", "code-xml"],
+        ["Vault on GitHub", "https://github.com/Oddfold/fmhy-vault", "code-xml"],
         ["Lucide icon license", "lucide-license.txt", "book-open"],
         ["Simple Icons license", "brands/LICENSE.md", "book-open"],
       ].map(([name, url, glyph]) =>

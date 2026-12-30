@@ -2,10 +2,10 @@
   <img src="assets/icon.png" alt="FMHY" width="156">
   <h1>FMHY Vault</h1>
   <p>Browse the <a href="https://fmhy.net/">Free Media Heck Yeah</a> directory on Android.<br>Find a resource, save it to a collection and keep the directory available offline.</p>
-  <p><a href="https://github.com/jarell444/fmhy-vault/releases/latest/download/FMHY-Vault.apk"><strong>Download the Android APK</strong></a> · <a href="https://github.com/jarell444/fmhy-vault/releases/latest">Release notes &amp; checksum</a> · <a href="#install-or-upgrade">Upgrade guide</a></p>
+  <p><a href="https://www.thevault.nexus/#project=fmhy-vault"><strong>Download the Android APK</strong></a> · <a href="https://www.thevault.nexus/#project=fmhy-vault">Release notes &amp; checksum</a> · <a href="#install-or-upgrade">Upgrade guide</a></p>
 </div>
 
-> **Coming from the public v1.1 release?** Export your Essentials backup and verify that you have the JSON file before uninstalling. Android requires a fresh install because the signing certificate changed.
+> **Coming from an earlier FMHY Vault installation?** The Oddfold build has a new Android package ID. Export your backup JSON first; install the new app alongside the old one and import the backup before deciding whether to uninstall the old app.
 
 <p align="center">
   <img src="screenshots/browse.png" alt="Browse nine categories on the black Vault theme" width="31%">
@@ -27,8 +27,8 @@
 
 ## Install or upgrade
 
-1. Download **FMHY-Vault.apk** from [GitHub Releases](https://github.com/jarell444/fmhy-vault/releases/latest). The adjacent SHA-256 file lets you check the download.
-2. **Public v1.1** users should export Essentials to a safe location, verify the backup, then uninstall v1.1. Uninstalling clears local app data. **Phase 3 testers** can install over the test build because the certificate matches.
+1. Download the current Oddfold Android APK from [The Vault](https://www.thevault.nexus/#project=fmhy-vault). Verify the checksum when provided.
+2. **Earlier installations:** export Essentials or Vault backup to a safe location and verify it. The Oddfold app installs separately from earlier versions; only uninstall the old app after confirming the imported backup.
 3. Open the APK on Android and approve the installation. If prompted, allow installation from your browser or file manager for this install.
 4. Connect to the internet for the first sync. Restore any Essentials or Vault backup under **Settings → Backup & restore → Import JSON**.
 
@@ -56,3 +56,11 @@ For browser development run `python -m http.server 8080 --directory www` from th
 ## Credits
 
 FMHY Vault is an independent, unofficial project built with [Capacitor](https://capacitorjs.com/) and assistance from AI coding tools. It is unaffiliated with FMHY. Thanks to the FMHY community for maintaining the directory, [Lucide](www/lucide-license.txt) for interface icons and [Simple Icons](www/brands/LICENSE.md) for brand artwork. Third-party sites and trademarks belong to their owners. Follow applicable laws and service terms when using external resources.
+
+## Oddfold Android release identity
+
+The Android package is now `com.oddfold.fmhyvault`, with a dedicated Oddfold release signing identity. The old Android package remains separate. Export and import backups rather than uninstalling the old app before verifying the new installation.
+
+For local Windows builds, the `.private-signing` directory holds the PKCS#12 signer and a password encrypted with Windows DPAPI. Never commit or upload either file. Keep a secure offline backup of the private key and its password; the encrypted password file is tied to this Windows account. Do not regenerate the signer for a routine update, since that would block in-place installs.
+
+After preparing and building an unsigned Android release, run `scripts/sign-release.ps1 -UnsignedApk android/app/build/outputs/apk/release/app-release-unsigned.apk -OutputApk <new-output-file.apk>` with JDK 17 and the Android SDK available. The script aligns, signs, verifies and reports the checksum. Publish only approved, verified APKs.

@@ -1,0 +1,13 @@
+node_modules/
+android/
+.private-signing/
+*.apk
+*.log
+.test-tools/
+dist/
+.env*
+*.jks
+*.keystore
+*.p12
+*.dpapi
+__pycache__/

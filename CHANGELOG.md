@@ -4,7 +4,7 @@ Vault now has dedicated Home, Browse, Saved and Settings tabs, a redesigned Andr
 
 ### Before installing
 
-**Upgrading from the public v1.1 APK requires a fresh install.** The signing certificate changed. Export your Essentials backup and verify the JSON file is saved outside the app before uninstalling. Uninstalling clears local data. After installing **FMHY-Vault.apk**, use Settings → Backup & restore → Import JSON. The Phase 3 test build shares the 2.0 signing certificate and supports an in-place update.
+**The Oddfold package installs separately from earlier FMHY Vault versions.** Export and verify your old Vault or Essentials backup, install the new app and use Settings > Backup & restore > Import JSON. Keep the old app until you confirm the backup restored safely.
 
 ### Highlights
 
@@ -15,4 +15,4 @@ Vault now has dedicated Home, Browse, Saved and Settings tabs, a redesigned Andr
 - **Control privacy** with optional local visit history and opt-in online icons. Both are off by default.
 - **Use the refreshed Base64 tool** with labelled fields, local conversion and dedicated paste and copy buttons.
 
-Choose **FMHY-Vault.apk** below for Android. The SHA-256 checksum is attached separately. The first directory sync needs an internet connection.
+Download the current Oddfold Android APK from [The Vault](https://www.thevault.nexus/#project=fmhy-vault). Verify the checksum when provided. The first directory sync needs an internet connection.
